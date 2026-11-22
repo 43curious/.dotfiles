@@ -8,6 +8,9 @@ if test "$platform" = Darwin
     set -gx BUN_INSTALL "$HOME/.bun"
     fish_add_path --path "$BUN_INSTALL/bin" "$HOME/.antigravity/antigravity/bin" \
         "$HOME/.config/composer/vendor/bin" /usr/local/bin
+
+    # Use the Bitwarden SSH agent from the Mac App Store.
+    set -gx SSH_AUTH_SOCK "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
 end
 fish_add_path --path "$HOME/.local/bin" "$HOME/bin"
 
