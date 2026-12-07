@@ -51,16 +51,15 @@ ctrl-r = 'exec-and-forget SwitchAudioSource -s "Altavoces del MacBook Pro"'
 if.app-id = 'com.superlogical.rex'
 run = ['move-node-to-workspace 1']
 
-# Zen
+# Helium
 [[on-window-detected]]
-if.app-id = 'app.zen-browser.zen'
+if.app-id = 'net.imput.helium'
 run = ['move-node-to-workspace 2']
 
 # Calendar
 [[on-window-detected]]
 if.app-id = 'com.apple.iCal'
 run = ['move-node-to-workspace 3']
-
 
 # Apple Notes
 [[on-window-detected]]
@@ -70,11 +69,6 @@ run = ['move-node-to-workspace 4']
 # Qobuz
 [[on-window-detected]]
 if.app-id = 'com.qobuz.desktop'
-run = ['move-node-to-workspace 5']
-
-# Helium
-[[on-window-detected]]
-if.app-id = 'net.imput.helium'
 run = ['move-node-to-workspace 5']
 
 # Safari
