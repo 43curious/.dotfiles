@@ -44,6 +44,28 @@ with `:q!` continues using the file already saved on disk.
 
 See the [Homebrew Bundle documentation](https://docs.brew.sh/Brew-Bundle-and-Brewfile).
 
+## macOS defaults
+
+[macos/mise.toml](macos/mise.toml) records the current Mac's preferences for the
+Dock, Finder, desktop, menu bar, keyboard, pointing devices, accessibility,
+screen capture, and Rex appearance. Each entry preserves the value and type
+stored by macOS.
+
+From the dotfiles checkout, use mise 2026.12.3 or later to preview and restore
+these settings.
+
+```sh
+mise trust macos/mise.toml
+mise -C macos bootstrap macos defaults status
+mise -C macos bootstrap macos defaults apply --dry-run
+mise -C macos bootstrap macos defaults apply
+```
+
+Install Rex and Zen in `/Applications` before restoring the Dock on a new Mac.
+Relaunch affected apps when mise prompts you to do so.
+
+See the [mise macOS defaults documentation](https://mise.jdx.dev/bootstrap/macos-defaults.html).
+
 ## Codex
 
 The `codex` Stow package links [AGENTS.md](codex/.codex/AGENTS.md) to
@@ -212,8 +234,10 @@ Rex runs `init.lua` as Lua on the server. Use `rex.bind` for shortcuts and
 `rex.action` for custom actions. As the config grows, `require("keys")` can load a
 `keys.lua` file beside `init.lua`. GUI shortcuts override Lua bindings.
 
-This package tracks the Lua configuration. Captured macOS appearance settings,
-including the Rex font and themes, are saved in [macos/preferences.json](macos/preferences.json).
+This package tracks the Lua configuration. The [macOS defaults](macos/mise.toml)
+also capture the Rex font, light theme, and other appearance settings.
+Rex stores custom themes as binary data, which falls outside mise's supported
+preference types.
 If `XDG_CONFIG_HOME` is set, Rex looks under that directory instead of `~/.config`;
 `REX_CONFIG` can override the file path in the server's environment.
 
@@ -234,10 +258,7 @@ point for the Bash setup scripts:
 
 - [Machine and disk inventory](docs/inventory.md)
 - [Credentials and data to recover separately](docs/secrets.md)
-- macOS application versions and selected preferences in `macos/`
+- [Selected macOS preferences](macos/mise.toml)
 - Linux desktop preferences in `desktop/`
 - Public SSH keys and known server identities in `keys/`
 - Bagheera's Compose declaration in `workloads/bagheera/compose.yaml`
-
-`macos/preferences.py` is a standalone helper for those selected preferences.
-Its focused tests run with `python3 -m unittest discover -s tests`.

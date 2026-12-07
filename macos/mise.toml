@@ -1,0 +1,243 @@
+# User preferences captured from macOS 27.2.1.
+min_version = "2026.12.3"
+
+[bootstrap.settings.macos.dock]
+autohide = true
+autohide_delay = 0.0
+autohide_time_modifier = 0.0
+show_recents = false
+apps = [
+  "/Applications/Rex.app",
+  "/Applications/Zen.app",
+  "/System/Applications/Calendar.app",
+  "/System/Applications/Notes.app",
+]
+
+[bootstrap.settings.macos.finder]
+preferred_view_style = "list"
+show_pathbar = true
+show_status_bar = true
+
+[bootstrap.settings.macos.keyboard]
+automatic_capitalization = true
+
+[bootstrap.settings.macos.trackpad]
+three_finger_drag = false
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleKeyboardUIMode = 1
+AppleLanguages = ["es-ES"]
+AppleLocale = "es_ES"
+AppleMenuBarVisibleInFullscreen = false
+AppleMiniaturizeOnDoubleClick = false
+NSAutomaticPeriodSubstitutionEnabled = true
+NSGlassTintAmount = 1.0
+NSReduceMotionEnabled = true
+KB_DoubleQuoteOption = "“abc”"
+KB_SingleQuoteOption = "‘abc’"
+KB_SpellingLanguage = { KB_SpellingLanguageIsAutomatic = true }
+NSUserQuotesArray = ["“", "”", "‘", "’"]
+_HIHideMenuBar = false
+"com.apple.springing.delay" = 0.5
+"com.apple.springing.enabled" = true
+"com.apple.swipescrolldirection" = false
+"com.apple.trackpad.forceClick" = true
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+# The stored size is a real number. mise's Dock shorthand takes an integer.
+tilesize = 57.0
+# Quick Note in the bottom-right hot corner.
+wvous-br-corner = 14
+wvous-br-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+AppleShowAllExtensions = true
+CreateDesktop = false
+# Search the current folder and open new windows in Home.
+FXDefaultSearchScope = "SCcf"
+FXPreferredSearchViewStyle = "Nlsv"
+NewWindowTarget = "PfHm"
+ShowExternalHardDrivesOnDesktop = false
+ShowHardDrivesOnDesktop = false
+ShowMountedServersOnDesktop = false
+ShowRecentTags = false
+ShowRemovableMediaOnDesktop = false
+ShowSidebar = true
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableTiledWindowMargins = false
+HideDesktop = true
+StageManagerHideWidgets = false
+StandardHideWidgets = false
+
+[bootstrap.settings.macos.defaults."com.apple.controlcenter"]
+AutoHideMenuBarOption = 2
+RemoteLiveActivitiesEnabled = true
+
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
+ShowAMPM = true
+ShowDate = 0
+ShowDayOfWeek = true
+
+[bootstrap.settings.macos.defaults."com.apple.TextInputMenu"]
+visible = false
+
+[bootstrap.settings.macos.defaults."com.apple.keyboard.preferences"]
+IsMixmojiSuggestionsEnabled = false
+
+[bootstrap.settings.macos.defaults."com.apple.HIToolbox"]
+AppleCurrentKeyboardLayoutInputSourceID = "com.apple.keylayout.Spanish-ISO"
+AppleEnabledInputSources = [
+  { "InputSourceKind" = "Keyboard Layout", "KeyboardLayout ID" = 87, "KeyboardLayout Name" = "Spanish - ISO" },
+  { "InputSourceKind" = "Non Keyboard Input Method", "Bundle ID" = "com.apple.CharacterPaletteIM" },
+  { "InputSourceKind" = "Non Keyboard Input Method", "Bundle ID" = "com.apple.PressAndHold" },
+  { "InputSourceKind" = "Non Keyboard Input Method", "Bundle ID" = "com.apple.inputmethod.ironwood" },
+]
+
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+# macOS stores tap-to-click as an integer in both trackpad domains.
+Clicking = 0
+FirstClickThreshold = 1
+SecondClickThreshold = 1
+HIDScrollZoomModifierMask = 262144
+TrackpadCornerSecondaryClick = 0
+TrackpadFiveFingerPinchGesture = 2
+TrackpadFourFingerHorizSwipeGesture = 2
+TrackpadFourFingerPinchGesture = 2
+TrackpadFourFingerVertSwipeGesture = 2
+TrackpadMomentumScroll = true
+TrackpadPinch = 1
+TrackpadRightClick = true
+TrackpadRotate = 1
+TrackpadThreeFingerHorizSwipeGesture = 2
+TrackpadThreeFingerTapGesture = 0
+TrackpadThreeFingerVertSwipeGesture = 2
+TrackpadTwoFingerDoubleTapGesture = 1
+TrackpadTwoFingerFromRightEdgeSwipeGesture = 3
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+Clicking = 0
+HIDScrollZoomModifierMask = 262144
+TrackpadCornerSecondaryClick = 0
+TrackpadFiveFingerPinchGesture = 2
+TrackpadFourFingerHorizSwipeGesture = 2
+TrackpadFourFingerPinchGesture = 2
+TrackpadFourFingerVertSwipeGesture = 2
+TrackpadMomentumScroll = true
+TrackpadPinch = 1
+TrackpadRightClick = true
+TrackpadRotate = 1
+TrackpadThreeFingerHorizSwipeGesture = 2
+TrackpadThreeFingerTapGesture = 0
+TrackpadThreeFingerVertSwipeGesture = 2
+TrackpadTwoFingerDoubleTapGesture = 1
+TrackpadTwoFingerFromRightEdgeSwipeGesture = 3
+
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchMouse"]
+MouseButtonMode = "TwoButton"
+MouseOneFingerDoubleTapGesture = 0
+MouseTwoFingerDoubleTapGesture = 3
+MouseTwoFingerHorizSwipeGesture = 2
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.mouse"]
+MouseButtonMode = "TwoButton"
+MouseOneFingerDoubleTapGesture = 0
+MouseTwoFingerDoubleTapGesture = 3
+MouseTwoFingerHorizSwipeGesture = 2
+
+[bootstrap.settings.macos.defaults."com.apple.universalaccess"]
+# Zoom with a modified scroll gesture.
+closeViewScrollWheelToggle = true
+closeViewZoomMode = 0
+closeViewPanningMode = 1
+closeViewTrackpadGestureZoomEnabled = false
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+target-screenshot = "file"
+target-screenrecording = "file"
+
+[bootstrap.settings.macos.defaults."com.apple.assistant.support"]
+"Assistant Enabled" = false
+"Dictation Enabled" = true
+
+[bootstrap.settings.macos.defaults."com.apple.AdLib"]
+allowApplePersonalizedAdvertising = false
+
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.appIcon" = "light"
+"Workspace.inactivePaneFadeMode" = "both"
+"Workspace.lightThemeID" = "merino-light"
+"Workspace.sidebarCollapsed" = false
+"Workspace.sidebarPosition" = "left"
+"Workspace.sidebarShowsActivity" = false
+"Workspace.tabIconTintMode" = "off"
+"Workspace.tabStyle" = "vertical"
+"Workspace.terminalCursorStyle" = "block"
+"Workspace.terminalFallbackFontNames" = []
+"Workspace.terminalFontName" = "SF Mono"
+"Workspace.terminalFontPointSize" = 23.0
+"Workspace.usesStandardInactiveWindowPaneStyles" = true
+
+# Modifier remapping stored for the current host's default keyboard.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "com.apple.keyboard.modifiermapping.0-0-0"
+host = "current"
+value = [
+  { HIDKeyboardModifierMappingSrc = 30064771296, HIDKeyboardModifierMappingDst = 30064771129 },
+  { HIDKeyboardModifierMappingSrc = 30064771129, HIDKeyboardModifierMappingDst = 30064771300 },
+  { HIDKeyboardModifierMappingSrc = 30064771300, HIDKeyboardModifierMappingDst = 30064771129 },
+]
+
+# Input source shortcuts.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["60"]
+value = { enabled = false, value = { parameters = [
+  32,
+  49,
+  262144,
+], type = "standard" } }
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["61"]
+value = { enabled = false, value = { parameters = [
+  32,
+  49,
+  786432,
+], type = "standard" } }
+
+# Spotlight shortcuts.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64"]
+value = { enabled = true, value = { parameters = [
+  65535,
+  49,
+  1048576,
+], type = "standard" } }
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["65"]
+value = { enabled = true, value = { parameters = [
+  65535,
+  49,
+  1572864,
+], type = "standard" } }
+
+# Show the Help menu.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["98"]
+value = { enabled = true, value = { parameters = [
+  47,
+  44,
+  1179648.0,
+], type = "standard" } }

@@ -1,5 +1,6 @@
 # CLI tools
 brew "fish"
+brew "mise"
 brew "neovim"
 brew "stow"
 brew "zig"
