@@ -56,14 +56,14 @@ run = ['move-node-to-workspace 1']
 if.app-id = 'net.imput.helium'
 run = ['move-node-to-workspace 2']
 
-# Calendar
-[[on-window-detected]]
-if.app-id = 'com.apple.iCal'
-run = ['move-node-to-workspace 3']
-
 # Apple Notes
 [[on-window-detected]]
 if.app-id = 'com.apple.Notes'
+run = ['move-node-to-workspace 3']
+
+# Calendar
+[[on-window-detected]]
+if.app-id = 'com.apple.iCal'
 run = ['move-node-to-workspace 4']
 
 # Qobuz

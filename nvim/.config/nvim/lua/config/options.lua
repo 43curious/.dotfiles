@@ -15,3 +15,6 @@ vim.opt.cmdheight = 1
 
 -- Disable spell checking globally.
 vim.opt.spell = false
+
+-- Prose filetypes where LSP and autocomplete are turned off.
+vim.g.writing_filetypes = { "markdown", "text", "gitcommit" }
