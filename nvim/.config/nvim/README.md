@@ -24,7 +24,7 @@ Use `:pwd` to see the search directory and `:cd path` to change it.
 
 ## Edit a directory with Oil
 
-Start with `nvim .`, or press `-` from a file. Each line is a directory entry.
+Start with `nvim .`, or press `Space e` or `-` from a file. Each line is a directory entry.
 
 | Keys | Action |
 | --- | --- |

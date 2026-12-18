@@ -23,6 +23,7 @@ vim.api.nvim_set_hl(0, "MiniPickMatchCurrent", { reverse = true })
 
 local map = vim.keymap.set
 map("n", "-", "<cmd>Oil<cr>", { desc = "Edit parent directory" })
+map("n", "<leader>e", "<cmd>Oil<cr>", { desc = "Edit parent directory" })
 map("n", "<leader>b", pick.builtin.buffers, { desc = "Find buffer" })
 map("n", "<leader>f", function()
   -- Git includes tracked dotfiles and skips ignored build output.
