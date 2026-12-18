@@ -18,7 +18,6 @@ vim.pack.add({
 
 require("oil").setup({
   columns = {},
-  win_options = { number = false, relativenumber = false },
   view_options = { sort = { { "name", "asc" } }, natural_order = false },
   delete_to_trash = true,
   keymaps = { ["<C-l>"] = false }, -- Keep Neovim's clear-multicursors shortcut.
@@ -34,15 +33,60 @@ local map = vim.keymap.set
 map("n", "-", "<cmd>Oil<cr>", { desc = "Edit parent directory" })
 map("n", "<leader>e", "<cmd>Oil<cr>", { desc = "Edit parent directory" })
 map("n", "<leader>b", pick.builtin.buffers, { desc = "Find buffer" })
-map("n", "<leader>f", function()
-  -- Git includes tracked dotfiles and skips ignored build output.
-  if vim.fs.root(vim.fn.getcwd(), ".git") then
-    pick.builtin.files({ tool = "git" })
-  elseif vim.fn.executable("rg") == 1 then
-    pick.builtin.files({ tool = "rg" })
-  else
-    pick.builtin.cli({
-      command = { "find", ".", "-path", "*/.*", "-prune", "-o", "-type", "f", "-print" },
-    })
+
+local function list_directory(dir)
+  if vim.fn.isdirectory(dir) == 0 then return {} end
+  local entries = { { text = "./", path = dir }, { text = "../", path = vim.fs.dirname(dir) } }
+  for name, kind in vim.fs.dir(dir) do
+    local path = vim.fs.joinpath(dir, name)
+    local subdir = kind == "directory" or (kind == "link" and vim.fn.isdirectory(path) == 1)
+    table.insert(entries, { text = name .. (subdir and "/" or ""), path = path })
   end
-end, { desc = "Find file" })
+  return entries
+end
+
+-- Keep the whole path editable, but fuzzy-match only the last component.
+map("n", "<leader>f", function()
+  local start = require("oil").get_current_dir() or vim.fn.expand("%:p:h")
+  local dir, entries, query
+
+  local function set_path(path)
+    pick.set_picker_query(vim.fn.split(vim.fn.fnamemodify(path, ":p:~"), [[\zs]]))
+  end
+
+  local function match()
+    local path = table.concat(pick.get_picker_query())
+    local prefix = path:match("^.*/") or "."
+    local folder = vim.fs.normalize(vim.fs.abspath(prefix), { expand_env = false })
+    if folder ~= dir then dir, entries = folder, list_directory(folder) end
+    query = path:match("[^/]*$")
+    local items = query == "" and entries or vim.fn.matchfuzzy(entries, query, { key = "text" })
+    pick.set_picker_items(items, { do_match = false, querytick = pick.get_querytick() })
+  end
+
+  local function complete()
+    local item = pick.get_picker_matches().current
+    if item then set_path(item.path) end
+  end
+
+  pick.start({
+    window = { config = { width = math.floor(vim.o.columns * 0.9) } },
+    source = {
+      name = "Find file",
+      items = function()
+        set_path(start)
+        return {}
+      end,
+      match = match,
+      show = function(buf, items)
+        pick.default_show(buf, items, vim.fn.split(query or "", [[\zs]]))
+      end,
+    },
+    mappings = {
+      toggle_preview = "",
+      delete_word = "",
+      complete = { char = "<Tab>", func = complete },
+      parent = { char = "<C-w>", func = function() set_path(vim.fs.dirname(dir)) end },
+    },
+  })
+end, { desc = "Find file or directory" })

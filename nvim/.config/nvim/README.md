@@ -10,17 +10,23 @@ Press `Esc` for Normal mode. Type keys in sequence unless joined by `+`.
 
 | Keys | Action |
 | --- | --- |
-| `Space f` | Fuzzy-find a file under the working directory |
+| `Space f` | Edit the path and fuzzy-find a file or directory |
 | `Space b` | Fuzzy-find an open buffer |
 | `Ctrl+n` / `Ctrl+p` | Next / previous picker result |
-| `Tab` / `Enter` / `Esc` | Preview / open / cancel in the picker |
+| `Tab` | Complete the selected path in the file picker or preview a buffer in the buffer picker |
+| `Enter` / `Esc` | Open the selection / cancel |
 | `]b` / `[b` | Next / previous buffer |
 | `Ctrl+6` | Switch back to the alternate file |
 | `:bd` | Close the current buffer |
 
-The picker uses Git in repositories, including tracked dotfiles and untracked
-files that Git doesn't ignore. Elsewhere it uses ripgrep or falls back to `find`.
-Use `:pwd` to see the search directory and `:cd path` to change it.
+`Space f` starts in the current file's directory or the folder shown in Oil.
+Type a few letters to fuzzy-match names in that folder, including dotfiles.
+Press `Tab` on a directory to search inside it or `Ctrl+w` to go up one level.
+Use the left and right arrows to edit the path, or `Ctrl+u` to clear it and
+type a new path such as `~/Dev/`. Relative paths start at `:pwd`.
+
+Press `Enter` on a file to edit it or on a directory to open it in Oil.
+With the initial `./` selected, `Enter` opens the displayed directory.
 
 ## Edit a directory with Oil
 
