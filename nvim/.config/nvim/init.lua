@@ -2,10 +2,9 @@
 vim.opt.termguicolors = false
 vim.opt.fillchars:append({ eob = " " })
 
--- Use ANSI black and bright white even when Rex remaps the extended palette.
-vim.api.nvim_set_hl(0, "WhiteStatusLine", { ctermfg = "Black", ctermbg = "White", fg = "#000000", bg = "#ffffff" })
-vim.api.nvim_set_hl(0, "StatusLine", { link = "WhiteStatusLine" })
-vim.api.nvim_set_hl(0, "StatusLineNC", { link = "WhiteStatusLine" })
+-- Match Rex's text and background without reversing them on the status line.
+vim.api.nvim_set_hl(0, "StatusLine", { link = "Normal" })
+vim.api.nvim_set_hl(0, "StatusLineNC", { link = "Normal" })
 
 vim.opt.number = true
 vim.opt.ignorecase = true
