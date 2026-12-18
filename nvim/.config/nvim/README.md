@@ -1,45 +1,70 @@
-# 💤 LazyVim
+# Neovim in Rex
 
-LazyVim starter defaults with the Evergarden (evergreen-style) theme outside Rex.
+Use Neovim 0.13 or newer. On first launch, `vim.pack` installs the two plugins
+pinned in `nvim-pack-lock.json`. Neovim uses the terminal palette, so changing
+the theme in Rex updates open editors too.
 
-Inside Rex, Neovim uses its built-in `default` colorscheme with RGB colors disabled,
-and Lualine uses its `16color` theme with the filename area inheriting Rex's default
-foreground and background. Both use Rex's terminal palette, so changing
-the Rex theme updates their colors immediately, including in an open Neovim.
-Restart Neovim once after installing this configuration. No theme plugin or Rex
-configuration is needed; Rex's `REX_BLOCK` environment variable or its `xterm-rex`
-terminal type enables this mode. Mist highlights also use the terminal palette
-and are restored after `:colorscheme` changes. Evergarden loads only when selected.
+Press `Esc` for Normal mode. Type keys in sequence unless joined by `+`.
 
-## Performance review
+## Files and buffers
 
-Reviewed on 2026-11-01 with Neovim 0.12.5 and the installed, locked plugins:
+| Keys | Action |
+| --- | --- |
+| `Space f` | Fuzzy-find a file under the working directory |
+| `Space b` | Fuzzy-find an open buffer |
+| `Ctrl+n` / `Ctrl+p` | Next / previous picker result |
+| `Tab` / `Enter` / `Esc` | Preview / open / cancel in the picker |
+| `]b` / `[b` | Next / previous buffer |
+| `Ctrl+6` | Switch back to the alternate file |
+| `:bd` | Close the current buffer |
 
-- Seven alternating runs of the previous and updated configurations with an
-  attached 100×30 terminal UI reported roughly 61 ms median startup CPU time
-  in both cases. Timings varied substantially; this is not a claim of an overall
-  startup speedup or a measurement of typing latency.
-- Mist previously scanned all 43 Markdown files in `~/notes` at every `VimEnter`.
-  Direct measurements took about 10–24 ms. The index now builds on its first query
-  or vault-note save. Opening code or a directory does not scan the notes vault.
-  Five alternating runs with an attached UI measured median time from `VimEnter`
-  to the next scheduled callback at 17.5 ms before and 6.7 ms after the change.
-- Rex now loads 14 of 32 plugins after `VeryLazy`, instead of 15: Evergarden stays
-  unloaded. LSP, completion, syntax parsing and other LazyVim features retain
-  their existing loading triggers. The unused bufferline, Oil, explorer and
-  animated scrolling remain disabled.
+The picker uses Git in repositories, including tracked dotfiles and untracked
+files that Git doesn't ignore. Elsewhere it uses ripgrep or falls back to `find`.
+Use `:pwd` to see the search directory and `:cd path` to change it.
 
-To inspect startup locally, run `nvim --startuptime /tmp/nvim-startup.log` and use
-`:Lazy profile` for plugin costs. Headless startup alone omits UI-triggered plugins
-and is not representative of a complete interactive launch.
+## Edit a directory with Oil
 
-The focused Mist check covers lazy initialization, the first agenda, saving before
-the first query, incremental updates and explicit rebuilds. Run from the dotfiles root:
+Start with `nvim .`, or press `-` from a file. Each line is a directory entry.
 
-```sh
-nvim --headless -u NONE -l nvim/.config/nvim/tests/mist_index.lua
-```
+| Keys | Action |
+| --- | --- |
+| `j` / `k` | Move down / up |
+| `Enter` / `-` | Open entry / go up one directory |
+| `/text` then `Enter`, `n` / `N` | Search names, then jump forward / back |
+| `g.` | Toggle hidden files |
+| `cw` / `A` | Change a word in a name / append to it |
+| `o` | Add a filename on a new line. End it with `/` for a directory |
+| `dd` | Queue an entry for Trash |
+| `u` | Undo a pending edit |
+| `:w` then `y` / `n` | Review changes and confirm / cancel the write |
+| `Ctrl+c` / `g?` | Close Oil / show Oil shortcuts |
 
-Terminal palette behavior follows Neovim's [terminal UI color handling](https://neovim.io/doc/user/tui/).
+## Native multicursors
 
-See: https://www.lazyvim.org/
+| Keys | Action |
+| --- | --- |
+| `Q` | Toggle an extra cursor here, then move to the next spot |
+| `V` then `j` or `k`, then `Q` | Place one cursor per selected line |
+| `zq*` | Place cursors on all occurrences of the word under the cursor |
+| `zqgn` | Place cursors on all matches of the last search |
+| `]C` / `[C` | Jump to the next / previous cursor |
+| `Ctrl+l` / `gQ` | Clear / restore cursors |
+
+**Rename a word everywhere in a buffer.** Put the cursor on the word, type
+`zq*gvc`, enter the replacement, then press `Esc` and `Ctrl+l`.
+
+**Add a prefix to three filenames.** In Oil, move to the first character
+of the first name and type `VjjQi`. Use lowercase `i` because uppercase `I`
+can insert text before Oil's hidden file IDs. Type the prefix, press `Esc`
+and `Ctrl+l`, then run `:w`. Check that the preview shows three moves
+before pressing `y`.
+
+## Everyday editing
+
+`h j k l` move left, down, up and right. `w` and `b` move by word. `0` and `$`
+jump to line ends. `gg` and `G` jump to the first and last lines.
+`i` inserts, `Esc` returns to Normal mode, `u` undoes, and `Ctrl+r` redoes.
+Use `:w` to save and `:q` to quit.
+
+Mist stays off at startup. Run `:packadd mist` before opening notes to enable
+it for this session, then use `:MistAgenda` or `:MistToday`.

@@ -1,4 +1,4 @@
--- Run from the dotfiles root: nvim --headless -u NONE -l nvim/.config/nvim/tests/mist_index.lua
+-- Run from the dotfiles root: nvim --headless -u NONE -l nvim/.config/nvim/pack/notes/opt/mist/tests/mist_index.lua
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h")
 vim.opt.rtp:prepend(root)
 

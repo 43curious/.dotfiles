@@ -247,9 +247,9 @@ to the PATH of terminals it opens.
 
 ## Neovim in Rex
 
-Run `nvim some/file.txt` in a Rex pane. Neovim uses Rex's live terminal palette,
-including the statusline and Mist notes. See the [Neovim configuration](nvim/.config/nvim/README.md)
-for theme and performance details.
+Run `nvim .` to edit a directory or `nvim some/file.txt` to open a file.
+Neovim 0.13 uses Rex's live terminal palette. See the [keyboard guide](nvim/.config/nvim/README.md)
+for file search, buffers, directory edits and native multicursors.
 
 ## Captured settings
 
