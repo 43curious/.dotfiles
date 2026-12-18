@@ -69,6 +69,22 @@ map("n", "<leader>f", function()
     if item then set_path(item.path) end
   end
 
+  local function backspace()
+    local chars = pick.get_picker_query()
+    local caret = pick.get_picker_state().caret
+    local before = table.concat(chars, "", 1, caret - 1)
+    if before == "~/" and caret > #chars then return set_path(vim.fs.dirname(dir)) end
+    local prefix = before:gsub("[^/]+/*$", "")
+    if prefix == before then return end
+
+    -- Setting a query moves the caret to the end. Keep it before the untouched suffix.
+    local suffix = table.concat(chars, "", caret)
+    pick.set_picker_query(vim.fn.split(prefix .. suffix, [[\zs]]))
+    if suffix ~= "" then
+      vim.api.nvim_feedkeys(vim.keycode("<Left>"):rep(#chars - caret + 1), "in", false)
+    end
+  end
+
   pick.start({
     window = { config = { width = math.floor(vim.o.columns * 0.9) } },
     source = {
@@ -84,7 +100,9 @@ map("n", "<leader>f", function()
     },
     mappings = {
       toggle_preview = "",
+      delete_char = "",
       delete_word = "",
+      backspace = { char = "<BS>", func = backspace },
       complete = { char = "<Tab>", func = complete },
       parent = { char = "<C-w>", func = function() set_path(vim.fs.dirname(dir)) end },
     },

@@ -22,6 +22,8 @@ Press `Esc` for Normal mode. Type keys in sequence unless joined by `+`.
 `Space f` starts in the current file's directory or the folder shown in Oil.
 Type a few letters to fuzzy-match names in that folder, including dotfiles.
 Press `Tab` on a directory to search inside it or `Ctrl+w` to go up one level.
+`Backspace` removes one path component at a time. For example, `~/Dev/My App/src`
+becomes `~/Dev/My App/`, then `~/Dev/`.
 Use the left and right arrows to edit the path, or `Ctrl+u` to clear it and
 type a new path such as `~/Dev/`. Relative paths start at `:pwd`.
 
