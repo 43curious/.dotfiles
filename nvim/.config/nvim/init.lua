@@ -1,8 +1,11 @@
 -- Use the terminal's live palette, including when Rex switches themes.
 vim.opt.termguicolors = false
--- Keep the active status line black on white across light and dark themes.
-vim.api.nvim_set_hl(0, "WhiteStatusLine", { ctermfg = 16, ctermbg = 231 })
+vim.opt.fillchars:append({ eob = " " })
+
+-- Use ANSI black and bright white even when Rex remaps the extended palette.
+vim.api.nvim_set_hl(0, "WhiteStatusLine", { ctermfg = "Black", ctermbg = "White", fg = "#000000", bg = "#ffffff" })
 vim.api.nvim_set_hl(0, "StatusLine", { link = "WhiteStatusLine" })
+vim.api.nvim_set_hl(0, "StatusLineNC", { link = "WhiteStatusLine" })
 
 vim.opt.number = true
 vim.opt.ignorecase = true
@@ -16,7 +19,6 @@ vim.pack.add({
 
 require("oil").setup({
   columns = {},
-  win_options = { fillchars = "eob: " },
   delete_to_trash = true,
   keymaps = { ["<C-l>"] = false }, -- Keep Neovim's clear-multicursors shortcut.
 })
