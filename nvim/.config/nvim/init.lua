@@ -18,9 +18,12 @@ vim.pack.add({
 
 require("oil").setup({
   columns = {},
+  win_options = { number = false, relativenumber = false },
+  view_options = { sort = { { "name", "asc" } }, natural_order = false },
   delete_to_trash = true,
   keymaps = { ["<C-l>"] = false }, -- Keep Neovim's clear-multicursors shortcut.
 })
+vim.api.nvim_set_hl(0, "OilDir", { ctermfg = 4 }) -- Match Fish's blue directories.
 
 local pick = require("mini.pick")
 pick.setup({ source = { show = pick.default_show } })
