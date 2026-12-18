@@ -7,6 +7,7 @@ vim.api.nvim_set_hl(0, "StatusLine", { link = "Normal" })
 vim.api.nvim_set_hl(0, "StatusLineNC", { link = "Normal" })
 
 vim.opt.number = true
+vim.opt.relativenumber = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.g.mapleader = " "
