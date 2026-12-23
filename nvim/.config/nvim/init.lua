@@ -8,6 +8,11 @@ vim.api.nvim_set_hl(0, "StatusLineNC", { link = "Normal" })
 
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"
+vim.api.nvim_set_hl(0, "LineNr", { ctermfg = 8 })
+vim.api.nvim_set_hl(0, "CursorLineNr", { bold = true }) -- Inherit Rex's foreground.
+
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.g.mapleader = " "

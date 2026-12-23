@@ -2,7 +2,8 @@
 
 Use Neovim 0.13 or newer. On first launch, `vim.pack` installs the two plugins
 pinned in `nvim-pack-lock.json`. Neovim uses the terminal palette, so changing
-the theme in Rex updates open editors too.
+the theme in Rex updates open editors too. The current line number uses Rex's
+text color in bold. Gray numbers show the distance to other lines.
 
 Press `Esc` for Normal mode. Type keys in sequence unless joined by `+`.
 
@@ -48,6 +49,19 @@ Directories appear in blue with a trailing `/`.
 | `u` | Undo a pending edit |
 | `:w` then `y` / `n` | Review changes and confirm / cancel the write |
 | `Ctrl+c` / `g?` | Close Oil / show Oil shortcuts |
+
+## Markdown
+
+Long paragraphs wrap at word boundaries without adding line breaks to the file.
+Wrapped list items line up under their first word.
+
+| Keys | Action |
+| --- | --- |
+| `j` / `k` | Move down / up one screen row, including in Visual mode |
+| `5j` / `5k` | Move five file lines using the relative numbers |
+| `gqap` | Reformat the current paragraph with real line breaks |
+| `gO` | Open the heading outline |
+| `]]` / `[[` | Jump to the next / previous heading |
 
 ## Native multicursors
 
