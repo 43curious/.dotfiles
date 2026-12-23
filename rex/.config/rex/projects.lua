@@ -22,6 +22,9 @@
 --       worktrees = "~/.rex/worktrees", -- where new worktrees are made
 --       roots     = { "~/Code" },       -- folders whose repositories are
 --                                       -- listed without being added
+--       tabs      = {                   -- more tabs for each new session,
+--         { label = "dispatch", command = { "dispatch" } },  -- after the
+--       },                              -- shell; the last one is shown
 --     }
 --
 -- Written for Lua 5.1 (what Rex embeds) and for init.lua, which runs
@@ -46,6 +49,7 @@ local config = {
   worktrees = nil, -- nil means <home>/.rex/worktrees
   roots = {},
   state_file = nil, -- nil means <config dir>/rex/projects.json
+  tabs = {}, -- { label = ..., command = { ... } }: tabs opened after the shell
 }
 
 ---------------------------------------------------------------------------
@@ -663,15 +667,25 @@ local function run(ctx)
   save_state()
 
   -- A window in the API is a tab in the app.
-  local session, failed = rex.call("session.create", {
-    label = label,
-    initial_windows = { {
-      window_label = "shell",
+  local windows = { {
+    window_label = "shell",
+    layout = rex.layout.block{
+      flavor = "com.superlogical.terminal.shell",
+      options = { cwd = dir },
+    },
+  } }
+  for _, tab in ipairs(config.tabs or {}) do
+    windows[#windows + 1] = {
+      window_label = tab.label,
       layout = rex.layout.block{
         flavor = "com.superlogical.terminal.shell",
-        options = { cwd = dir },
+        options = { cwd = dir, command = tab.command },
       },
-    } },
+    }
+  end
+  local session, failed = rex.call("session.create", {
+    label = label,
+    initial_windows = windows,
   })
   if session == nil then error(failed, 0) end
 
@@ -728,6 +742,7 @@ function M.setup(opts)
   if opts.worktrees ~= nil then config.worktrees = opts.worktrees end
   if opts.roots ~= nil then config.roots = opts.roots end
   if opts.state_file ~= nil then config.state_file = opts.state_file; state = nil end
+  if opts.tabs ~= nil then config.tabs = opts.tabs end
   return M
 end
 

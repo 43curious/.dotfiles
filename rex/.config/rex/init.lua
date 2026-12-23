@@ -35,7 +35,10 @@ rex.action {
 rex.bind("cmd+t", "new_shell_tab")
 
 -- https://github.com/almonk/rex-projects (requires control API revision 17).
+-- Each new project session also opens Dispatch on that project, in a tab
+-- after the shell (~/Dev/dispatch).
 require("projects").setup {
   roots = { "~/Dev" },
+  tabs = { { label = "dispatch", command = { "dispatch" } } },
 }
 rex.bind("ctrl+cmd+n", "new_project_session")
