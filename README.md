@@ -61,7 +61,7 @@ mise -C macos bootstrap macos defaults apply --dry-run
 mise -C macos bootstrap macos defaults apply
 ```
 
-Install Rex and Zen in `/Applications` before restoring the Dock on a new Mac.
+Install Rex and Helium in `/Applications` before restoring the Dock on a new Mac.
 Relaunch affected apps when mise prompts you to do so.
 
 See the [mise macOS defaults documentation](https://mise.jdx.dev/bootstrap/macos-defaults.html).
