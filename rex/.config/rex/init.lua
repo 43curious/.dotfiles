@@ -35,10 +35,38 @@ rex.action {
 rex.bind("cmd+t", "new_shell_tab")
 
 -- https://github.com/almonk/rex-projects (requires control API revision 17).
--- Each new project session also opens Dispatch on that project, in a tab
--- after the shell (~/Dev/dispatch).
 require("projects").setup {
   roots = { "~/Dev" },
-  tabs = { { label = "dispatch", command = { "dispatch" } } },
+  shell_label = shell_name,
 }
 rex.bind("ctrl+cmd+n", "new_project_session")
+
+-- Dispatch as a block (dispatch/), which needs Rex Server 1.1. It does what
+-- the dispatch command does, and shares its state and plugins. Settings, all
+-- optional: repos, workspaces, worktrees, worktrees_dir, label, prompt,
+-- issue_limit, agents, and plugins, as in ~/Dev/dispatch/config.example.toml
+-- but with agents = { { name = …, command = { … } } } for [[agent]].
+rex.plugin { name = "castro.dispatch", module = "dispatch.block" }
+
+-- Opens it beside the current pane, on the project of the pane's folder.
+rex.action {
+  name = "open_dispatch",
+  title = "Dispatch",
+  run = function(ctx)
+    local p = rex.call("block.method", {
+      session_id = ctx.session_id, block_id = ctx.block_id, method = "process",
+    })
+    local _, err = rex.call("session.new_split", {
+      session_id = ctx.session_id,
+      anchor_id = ctx.block_id,
+      direction = "horizontal",
+      side = "after",
+      layout = { block = {
+        flavor = "castro.dispatch.issues",
+        label = "dispatch",
+        options = { dir = p and p.foreground and p.foreground.cwd },
+      } },
+    })
+    if err then error("open_dispatch: " .. tostring(err)) end
+  end,
+}

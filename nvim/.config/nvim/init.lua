@@ -24,7 +24,7 @@ vim.pack.add({
 
 require("oil").setup({
   columns = {},
-  view_options = { sort = { { "name", "asc" } }, natural_order = false },
+  view_options = { show_hidden = true, sort = { { "name", "asc" } }, natural_order = false },
   delete_to_trash = true,
   keymaps = { ["<C-l>"] = false }, -- Keep Neovim's clear-multicursors shortcut.
 })

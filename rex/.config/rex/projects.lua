@@ -25,6 +25,8 @@
 --       tabs      = {                   -- more tabs for each new session,
 --         { label = "dispatch", command = { "dispatch" } },  -- after the
 --       },                              -- shell; the last one is shown
+--       shell_label = "fish",           -- the shell pane's label, instead of
+--                                       -- Rex's own, "shell"
 --     }
 --
 -- Written for Lua 5.1 (what Rex embeds) and for init.lua, which runs
@@ -50,6 +52,7 @@ local config = {
   roots = {},
   state_file = nil, -- nil means <config dir>/rex/projects.json
   tabs = {}, -- { label = ..., command = { ... } }: tabs opened after the shell
+  shell_label = nil, -- nil means Rex's own label, "shell"
 }
 
 ---------------------------------------------------------------------------
@@ -668,9 +671,9 @@ local function run(ctx)
 
   -- A window in the API is a tab in the app.
   local windows = { {
-    window_label = "shell",
     layout = rex.layout.block{
       flavor = "com.superlogical.terminal.shell",
+      label = config.shell_label,
       options = { cwd = dir },
     },
   } }
@@ -743,6 +746,7 @@ function M.setup(opts)
   if opts.roots ~= nil then config.roots = opts.roots end
   if opts.state_file ~= nil then config.state_file = opts.state_file; state = nil end
   if opts.tabs ~= nil then config.tabs = opts.tabs end
+  if opts.shell_label ~= nil then config.shell_label = opts.shell_label end
   return M
 end
 
